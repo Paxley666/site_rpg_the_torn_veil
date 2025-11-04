@@ -1,0 +1,6 @@
+# Ignorar o Banco de Dados
+db.sqlite3
+
+# Ignorar caches do Python
+__pycache__/
+*.pyc

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Ranks - The Torn Veil</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Merriweather', serif; margin: 0; padding: 0; background-color: #121212; color: #e0e0e0; line-height: 1.7; }
+        .header { font-family: 'Roboto', sans-serif; background-color: #1f1f1f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.2em; }
+        #menu-toggle { display: none; }
+        .menu-icon { cursor: pointer; font-size: 24px; user-select: none; }
+        .menu { font-family: 'Roboto', sans-serif; position: fixed; top: 0; left: 0; width: 250px; height: 100%; background-color: #1f1f1f; padding-top: 60px; transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 20; border-right: 1px solid #333; }
+        #menu-toggle:checked + .menu-icon + .menu { transform: translateX(0); }
+        .menu ul { list-style: none; padding: 0; margin: 0; }
+        .menu li a { display: block; padding: 15px 20px; color: #e0e0e0; text-decoration: none; border-bottom: 1px solid #333; }
+        .menu li a:hover { background-color: #333; }
+        .menu-icon-close { position: absolute; top: 15px; right: 15px; color: white; font-size: 24px; cursor: pointer; }
+        .content { max-width: 800px; margin: 40px auto; background-color: #1a1a1a; padding: 30px 40px; border-radius: 8px; border: 1px solid #333; }
+        .content h1, .content h2 { font-family: 'Roboto', sans-serif; color: #ffffff; border-bottom: 2px solid #555; padding-bottom: 10px; margin-top: 25px; }
+        .content h1 { font-size: 2.2em; margin-top: 0; }
+        .content h2 { font-size: 1.8em; }
+        .content ul { padding-left: 20px; list-style: disc; margin-bottom: 15px; }
+        .content li { margin-bottom: 10px; }
+        .base-stats { list-style: none; padding-left: 10px; margin-top: 15px; }
+        .base-stats li { font-family: 'Roboto', sans-serif; font-size: 1.1em; color: #ccc; }
+        .threat-level { display: inline-block; padding: 5px 12px; margin-top: 15px; font-family: 'Roboto', sans-serif; font-weight: 700; border-radius: 4px; font-size: 0.9em; letter-spacing: 0.5px; text-transform: uppercase; }
+        .threat-f  { background-color: #555; color: #fff; }
+        .threat-e  { background-color: #4caf50; color: #fff; }
+        .threat-d  { background-color: #f5a623; color: #fff; }
+        .threat-c  { background-color: #f76c27; color: #fff; }
+        .threat-b  { background-color: #d9534f; color: #fff; }
+        .threat-a  { background-color: #9b59b6; color: #fff; }
+        .threat-s  { background-color: #f1c40f; color: #111; }
+        .threat-ss { background-color: #e6e6e6; color: #111; }
+        hr { border: 0; border-top: 1px solid #444; margin: 40px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 30px; }
+        th, td { border: 1px solid #444; padding: 10px 12px; text-align: left; }
+        th { background-color: #2c3e50; font-family: 'Roboto', sans-serif; color: #fff; }
+        td { background-color: #222; }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon header">
+        <span>☰</span>
+        <h1>The Torn Veil</h1>
+    </label>
+    <nav class="menu">
+        <label for="menu-toggle" class="menu-icon-close">
+            <span>&times;</span>
+        </label>
+        <ul>
+            <li><a href="{% url 'home' %}">Página Inicial</a></li>
+            <li><a href="{% url 'seres' %}">Seres Espirituais</a></li> 
+            <li><a href="{% url 'sistema' %}">Sistema de Ranks</a></li>
+            <li><a href="{% url 'atributos' %}">Sistema de Atributos</a></li>
+            <li><a href="{% url 'xp' %}">Sistema de XP</a></li> <br>
+            <li><a href="{% url 'logout' %}">Sair (Logout)</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+    
+        <h1>∆ Sistema de Ranks — The Torn Veil</h1>
+        <p>Cada Rank desbloqueia um novo Nível de poder e define seus atributos base.</p>
+
+        <h2>Rank 1 — Mortal</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Humanos comuns ou ainda adormecidos espiritualmente.</li>
+            <li><strong>Exemplos:</strong> Pessoas com intuições estranhas, sonhos simbólicos, mas sem poder real.</li>
+            <li><strong>Atributos Base (Nível 1):</strong>
+                <ul class="base-stats">
+                    <li>Força: 1</li>
+                    <li>Velocidade: 1</li>
+                    <li>Resistência: 1</li>
+                    <li>Energia Espiritual: 100 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-f">Nível de Ameaça: F</div>
+
+        <hr>
+
+        <h2>Rank 2 — Delta</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Possuem traços latentes de poder divino, mas mal dominados.</li>
+            <li><strong>Símbolo:</strong> Brilho de energia nos olhos quando utiliza seu poder.</li>
+            <li><strong>Atributos Base (Nível 2):</strong>
+                <ul class="base-stats">
+                    <li>Força: 2</li>
+                    <li>Velocidade: 2</li>
+                    <li>Resistência: 2</li>
+                    <li>Energia Espiritual: 200 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-e">Nível de Ameaça: E</div>
+
+        <hr>
+
+        <h2>Rank 3 — Gama</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Poderes despertos, mas rudimentares.</li>
+            <li><strong>Símbolo:</strong> Além dos olhos, a energia espiritual vaza como uma aura em torno de si.</li>
+            <li><strong>Atributos Base (Nível 3):</strong>
+                <ul class="base-stats">
+                    <li>Força: 3</li>
+                    <li>Velocidade: 3</li>
+                    <li>Resistência: 3</li>
+                    <li>Energia Espiritual: 400 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-d">Nível de Ameaça: D</div>
+
+        <hr>
+
+        <h2>Rank 4 — Beta</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Controle intermediário dos dons divinos.</li>
+            <li><strong>Símbolo:</strong> Consegue controlar a energia para não vazar de forma tão perceptível.</li>
+            <li><strong>Atributos Base (Nível 4):</strong>
+                <ul class="base-stats">
+                    <li>Força: 4</li>
+                    <li>Velocidade: 4</li>
+                    <li>Resistência: 4</li>
+                    <li>Energia Espiritual: 800 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-c">Nível de Ameaça: C</div>
+
+        <hr>
+
+        <h2>Rank 5 — Alpha</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Dominam seus poderes em nível estratégico.</li>
+            <li><strong>Símbolo:</strong> Uma marca espiritual escolhida pelo player, sempre brilha com energia.</li>
+            <li><strong>Atributos Base (Nível 5):</strong>
+                <ul class="base-stats">
+                    <li>Força: 5</li>
+                    <li>Velocidade: 5</li>
+                    <li>Resistência: 5</li>
+                    <li>Energia Espiritual: 1.600 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-b">Nível de Ameaça: B</div>
+
+        <hr>
+
+        <h2>Rank 6 — Arcano</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Filhos de deuses que despertaram plenamente sua herança.</li>
+            <li><strong>Símbolo:</strong> A marca pode fazer a energia espiritual fluir pelas suas veias.</li>
+            <li><strong>Atributos Base (Nível 6):</strong>
+                <ul class="base-stats">
+                    <li>Força: 6</li>
+                    <li>Velocidade: 6</li>
+                    <li>Resistência: 6</li>
+                    <li>Energia Espiritual: 3.200 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-a">Nível de Ameaça: A</div>
+        
+        <hr>
+
+        <h2>Rank 7 — Celestial</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Poder lendário, comparável a semideuses antigos.</li>
+            <li><strong>Símbolo:</strong> Mutações de energia espiritual, como chifres, asas, que funcionam como membros.</li>
+            <li><strong>Atributos Base (Nível 7):</strong>
+                <ul class="base-stats">
+                    <li>Força: 7</li>
+                    <li>Velocidade: 7</li>
+                    <li>Resistência: 7</li>
+                    <li>Energia Espiritual: 6.400 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-s">Nível de Ameaça: S</div>
+
+        <hr>
+
+        <h2>Rank 8 — Éter</h2>
+        <ul>
+            <li><strong>Descrição:</strong> Domínio absoluto da herança divina.</li>
+            <li><strong>Símbolo:</strong> Seu corpo físico está em perfeita harmonia com energia.</li>
+            <li><strong>Atributos Base (Nível 8):</strong>
+                <ul class="base-stats">
+                    <li>Força: 8</li>
+                    <li>Velocidade: 8</li>
+                    <li>Resistência: 8</li>
+                    <li>Energia Espiritual: 12.800 ES</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="threat-level threat-ss">Nível de Ameaça: SS</div>
+        
+        <hr>
+        
+        <h2>📈 XP Total para Upar</h2>
+        <p>Esta é a quantidade total de XP que um personagem precisa acumular para atingir o próximo Rank.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank Atual</th>
+                    <th>Próximo Rank</th>
+                    <th>XP Total Necessário</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mortal (F)</td>
+                    <td>Delta (E)</td>
+                    <td>200 XP</td>
+                </tr>
+                <tr>
+                    <td>Delta (E)</td>
+                    <td>Gama (D)</td>
+                    <td>400 XP</td>
+                </tr>
+                <tr>
+                    <td>Gama (D)</td>
+                    <td>Beta (C)</td>
+                    <td>800 XP</td>
+                </tr>
+                <tr>
+                    <td>Beta (C)</td>
+                    <td>Alpha (B)</td>
+                    <td>1.600 XP</td>
+                </tr>
+                <tr>
+                    <td>Alpha (B)</td>
+                    <td>Arcano (A)</td>
+                    <td>3.200 XP</td>
+                </tr>
+                <tr>
+                    <td>Arcano (A)</td>
+                    <td>Celestial (S)</td>
+                    <td>6.400 XP</td>
+                </tr>
+                <tr>
+                    <td>Celestial (S)</td>
+                    <td>Éter (SS)</td>
+                    <td>12.800 XP</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <hr>
+        
+        <h2>⚖️ Classificação de Ameaça (Visão da Elite)</h2>
+        <p>A escala de perigo oficial usada pelas Forças de Contenção para determinar a ação apropriada contra um alvo Desperto.</p>
+        <ul>
+            <li><strong>F (Zero):</strong> Periculosidade nula. Observação passiva.</li>
+            <li><strong>E (Observação):</strong> Observação constante e monitoramento.</li>
+            <li><strong>D (Recrutamento):</strong> Recrutamento forçado ou eliminação prévia.</li>
+            <li><strong>C (Caçada):</strong> Caçada tática por esquadrões locais.</li>
+            <li><strong>B (Eliminação):</strong> Eliminação imediata autorizada.</li>
+            <li><strong>A (Ataque):</strong> Requer grupos de ataque especializados.</li>
+            <li><strong>S (Eliminação Total):</strong> Requer múltiplos grupos de eliminação e recursos de nível militar.</li>
+            <li><strong>SS (Guerra):</strong> Ameaça existencial. Guerra organizada.</li>
+        </ul>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Atributos - The Torn Veil</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Merriweather', serif; margin: 0; padding: 0; background-color: #121212; color: #e0e0e0; line-height: 1.7; }
+        .header { font-family: 'Roboto', sans-serif; background-color: #1f1f1f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.2em; }
+        #menu-toggle { display: none; }
+        .menu-icon { cursor: pointer; font-size: 24px; user-select: none; }
+        .menu { font-family: 'Roboto', sans-serif; position: fixed; top: 0; left: 0; width: 250px; height: 100%; background-color: #1f1f1f; padding-top: 60px; transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 20; border-right: 1px solid #333; }
+        #menu-toggle:checked + .menu-icon + .menu { transform: translateX(0); }
+        .menu ul { list-style: none; padding: 0; margin: 0; }
+        .menu li a { display: block; padding: 15px 20px; color: #e0e0e0; text-decoration: none; border-bottom: 1px solid #333; }
+        .menu li a:hover { background-color: #333; }
+        .menu-icon-close { position: absolute; top: 15px; right: 15px; color: white; font-size: 24px; cursor: pointer; }
+        .content { max-width: 800px; margin: 40px auto; background-color: #1a1a1a; padding: 30px 40px; border-radius: 8px; border: 1px solid #333; }
+        .content h1, .content h2 { font-family: 'Roboto', sans-serif; color: #ffffff; border-bottom: 2px solid #555; padding-bottom: 10px; margin-top: 25px; }
+        .content h1 { font-size: 2.2em; margin-top: 0; }
+        .content h2 { font-size: 1.8em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 30px; }
+        th, td { border: 1px solid #444; padding: 10px 12px; text-align: left; }
+        th { background-color: #2c3e50; font-family: 'Roboto', sans-serif; color: #fff; }
+        td { background-color: #222; }
+        .note { font-style: italic; color: #aaa; background-color: #202020; padding: 15px; border-radius: 5px; border-left: 3px solid #f76c27; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon header">
+        <span>☰</span>
+        <h1>The Torn Veil</h1>
+    </label>
+    
+    <nav class="menu">
+        <label for="menu-toggle" class="menu-icon-close">
+            <span>&times;</span>
+        </label>
+        
+        <ul>
+            <li><a href="{% url 'home' %}">Página Inicial</a></li>
+            <li><a href="{% url 'seres' %}">Seres Espirituais</a></li> 
+            <li><a href="{% url 'sistema' %}">Sistema de Ranks</a></li>
+            <li><a href="{% url 'atributos' %}">Sistema de Atributos</a></li>
+            <li><a href="{% url 'xp' %}">Sistema de XP</a></li> <br>
+            <li><a href="{% url 'logout' %}">Sair (Logout)</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+    
+        <h1>⚔️ Sistema de Atributos</h1>
+        <p>Esta página é o "dicionário" que explica o que cada Nível de atributo significa em termos de poder de jogo.</p>
+        <p class="note">O seu Nível de atributo é definido pelo seu Rank. (Ex: Rank 4 = Nível 4)</p>
+
+        <h2>🜂 1. FORÇA</h2>
+        <p>Define a capacidade física bruta. Determina o dano de ataques corpo-a-corpo, capacidade de carga e distâncias de salto.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nível</th>
+                    <th>Dado Base (Carga)</th>
+                    <th>Noção de Jogo (Impacto / Pulo)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>~100 kg</td>
+                    <td>Arromba uma porta de madeira; soco quebra ossos.<br><strong>Pulo:</strong> 1m (vertical) / 3m (horizontal).</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>~250 kg</td>
+                    <td>Entorta barras de aço; quebra uma parede de gesso.<br><strong>Pulo:</strong> 2m / 6m.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>~500 kg</td>
+                    <td>Destrói uma parede de tijolos com um soco; amassa a porta de um carro.<br><strong>Pulo:</strong> 4m / 12m.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>~1 tonelada</td>
+                    <td><strong>Levanta um carro popular;</strong> derruba uma árvore com um golpe.<br><strong>Pulo:</strong> 8m / 24m.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>~3 toneladas</td>
+                    <td><strong>Levanta um caminhão leve;</strong> arremessa um carro; perfura blindagem leve.<br><strong>Pulo:</strong> 15m (um prédio de 5 andares) / 45m.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>~10 toneladas</td>
+                    <td><strong>Para um trem em movimento;</strong> soca através de um cofre de banco.<br><strong>Pulo:</strong> 30m / 90m.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>~100 toneladas</td>
+                    <td><strong>Destrói um prédio pequeno com um soco;</strong> levanta um navio de guerra.<br><strong>Pulo:</strong> 60m / 180m.</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Milhares de ton.</td>
+                    <td><strong>Pode destruir uma montanha;</strong> seus golpes criam ondas de choque que devastam quarteirões.<br><strong>Pulo:</strong> Distâncias "cinematográficas".</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>⚡ 2. VELOCIDADE</h2>
+        <p>Define: Deslocamento, esquiva, reflexo e tempo de reação.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nível</th>
+                    <th>Dado Base (Viagem)</th>
+                    <th>Noção de Jogo (Combate / Reflexos)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>~35 km/h</td>
+                    <td>Reflexos humanos. <br><strong>Mov. de Combate:</strong> 10m por ação.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>~60 km/h</td>
+                    <td>Reflexos de atleta; o dobro do movimento humano.<br><strong>Mov. de Combate:</strong> 20m por ação.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>~120 km/h</td>
+                    <td>Esquiva de balas (com dificuldade); alcança um carro.<br><strong>Mov. de Combate:</strong> 40m por ação.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>~250 km/h</td>
+                    <td>Mais rápido que um carro de corrida; corre na água por curtos períodos.<br><strong>Mov. de Combate:</strong> 80m por ação.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>~600 km/h (Mach 0.5)</td>
+                    <td>Move-se como um borrão; corre em paredes.<br><strong>Mov. de Combate:</strong> 150m por ação.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>~3.600 km/h (Mach 3)</td>
+                    <td>Invisível a olho nu; luta contra múltiplos inimigos "ao mesmo tempo".<br><strong>Mov. de Combate:</strong> 500m por ação.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>~24.000 km/h (Mach 20)</td>
+                    <td>Move-se como um relâmpago; cruza o país em minutos.<br><strong>Mov. de Combate:</strong> Vários km por ação.</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Velocidade Relativística</td>
+                    <td>Transcende o espaço; sua velocidade é conceitual, quase onipresença.<br><strong>Mov. de Combate:</strong> Ilimitado em cena.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>🛡️ 3. RESISTÊNCIA</h2>
+        <p>Define: Quanto dano físico ou pressão espiritual o corpo aguenta. A sua Resistência anula dano de um atacante com Força de Nível igual ou inferior.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nível</th>
+                    <th>Noção de Jogo (O que você aguenta)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Aguenta um golpe de <strong>Força Nível 1</strong> (soco quebra-ossos) sem ser nocauteado.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Aguenta golpes de <strong>Força Nível 2</strong>. Resiste a quedas de 2-3 andares.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Aguenta golpes de <strong>Força Nível 3</strong> (soco que destrói parede). Tiros de pistola são como socos.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Aguenta golpes de <strong>Força Nível 4</strong> (impacto de 1 tonelada). Tiros de fuzil o ferem, mas não perfuram facilmente.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Aguenta golpes de <strong>Força Nível 5</strong> (impacto de caminhão). Imune a armas de fogo convencionais.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Aguenta golpes de <strong>Força Nível 6</strong> (impacto de trem). Mísseis anti-tanque são como fogos de artifício.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Aguenta golpes de <strong>Força Nível 7</strong> (o soco que derruba um prédio).</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Aguenta golpes de <strong>Força Nível 8</strong> (o impacto que destrói uma montanha); sobrevive ao epicentro de uma explosão nuclear.</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>🔮 4. ENERGIA ESPIRITUAL (ES)</h2>
+        <p>Define: O "combustível" para habilidades. É uma reserva fixa por cena/combate e não regenera durante a luta.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nível</th>
+                    <th>Reserva Base (ES)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1 (Mortal)</td>
+                    <td>100 ES</td>
+                </tr>
+                <tr>
+                    <td>2 (Delta)</td>
+                    <td>200 ES</td>
+                </tr>
+                <tr>
+                    <td>3 (Gama)</td>
+                    <td>400 ES</td>
+                </tr>
+                <tr>
+                    <td>4 (Beta)</td>
+                    <td>800 ES</td>
+                </tr>
+                <tr>
+                    <td>5 (Alpha)</td>
+                    <td>1.600 ES</td>
+                </tr>
+                <tr>
+                    <td>6 (Arcano)</td>
+                    <td>3.200 ES</td>
+                </tr>
+                <tr>
+                    <td>7 (Celestial)</td>
+                    <td>6.400 ES</td>
+                </tr>
+                <tr>
+                    <td>8 (Éter)</td>
+                    <td>12.800 ES (ou mais)</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="note">
+            <strong>Custo de Habilidades:</strong> Cada técnica gasta pontos de ES.<br>
+            Exemplo: Técnica básica (rajada de fogo) = 10 ES | Invocação espiritual = 50 ES | Cataclismo divino = 200+ ES
+        </p>
+
+        <h2>📈 Escalonamento de Ranks</h2>
+        <p>Cada Rank define o Nível de Atributo base do personagem.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Nível de Atributo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mortal</td>
+                    <td>Nível 1</td>
+                </tr>
+                <tr>
+                    <td>Delta</td>
+                    <td>Nível 2</td>
+                </tr>
+                <tr>
+                    <td>Gama</td>
+                    <td>Nível 3</td>
+                </tr>
+                <tr>
+                    <td>Beta</td>
+                    <td>Nível 4</td>
+                </tr>
+                <tr>
+                    <td>Alpha</td>
+                    <td>Nível 5</td>
+                </tr>
+                <tr>
+                    <td>Arcano</td>
+                    <td>Nível 6</td>
+                </tr>
+                <tr>
+                    <td>Celestial</td>
+                    <td>Nível 7</td>
+                </tr>
+                <tr>
+                    <td>Éter</td>
+                    <td>Nível 8</td>
+                </tr>
+            </tbody>
+        </table>
+        
+    </main>
+
+</body>
+</html>

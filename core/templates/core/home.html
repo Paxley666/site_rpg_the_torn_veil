@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enredo - Meu RPG</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Merriweather', serif; margin: 0; padding: 0; background-color: #121212; color: #e0e0e0; line-height: 1.7; }
+        .header { font-family: 'Roboto', sans-serif; background-color: #1f1f1f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.2em; }
+        #menu-toggle { display: none; }
+        .menu-icon { cursor: pointer; font-size: 24px; user-select: none; }
+        .menu { font-family: 'Roboto', sans-serif; position: fixed; top: 0; left: 0; width: 250px; height: 100%; background-color: #1f1f1f; padding-top: 60px; transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 20; border-right: 1px solid #333; }
+        #menu-toggle:checked + .menu-icon + .menu { transform: translateX(0); }
+        .menu ul { list-style: none; padding: 0; margin: 0; }
+        .menu li a { display: block; padding: 15px 20px; color: #e0e0e0; text-decoration: none; border-bottom: 1px solid #333; }
+        .menu li a:hover { background-color: #333; }
+        .menu-icon-close { position: absolute; top: 15px; right: 15px; color: white; font-size: 24px; cursor: pointer; }
+        .content { max-width: 800px; margin: 40px auto; background-color: #1a1a1a; padding: 30px 40px; border-radius: 8px; border: 1px solid #333; }
+        .content h1 { font-family: 'Roboto', sans-serif; color: #ffffff; border-bottom: 2px solid #555; padding-bottom: 10px; margin-top: 0; font-size: 2.2em; }
+        .content p { font-size: 1.15em; margin-bottom: 25px; color: #c0c0c0; }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle" />
+    
+    <label for="menu-toggle" class="menu-icon header">
+        <span>☰</span>
+        <h1>The Torn Veil</h1>
+    </label>
+    
+    <nav class="menu">
+        <label for="menu-toggle" class="menu-icon-close">
+            <span>&times;</span>
+        </label>
+        
+        <ul>
+            <li><a href="{% url 'home' %}">Página Inicial</a></li>
+            <li><a href="{% url 'seres' %}">Seres Espirituais</a></li> 
+            <li><a href="{% url 'sistema' %}">Sistema de Ranks</a></li>
+            <li><a href="{% url 'atributos' %}">Sistema de Atributos</a></li>
+            <li><a href="{% url 'xp' %}">Sistema de XP</a></li> <br>
+            <li><a href="{% url 'logout' %}">Sair (Logout)</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+    
+        <h1>Olá, {{ user.username }}!</h1>
+        
+        <p>Não foi um evento grandioso. Não houve trombetas apocalípticas, nem céus de fogo. Foi um rasgo silencioso, como um tecido antigo e apodrecido finalmente cedendo ao peso do tempo. E através dessa fissura na realidade, o Outro Lado começou a vazar.</p>
+        <p>O Brasil que conhecíamos se afogou.</p>
+        <p>O ar agora é pesado, denso, carregado com os sussurros de coisas que não deveriam ter voz. As sombras nas vielas de nossas cidades ganharam uma profundidade que antes não tinham, e às vezes... elas olham de volta.</p>
+        <p>Filósofos e céticos tentam inutilmente aplicar razão ao impossível, enquanto fanáticos gritam "Eu avisei!" nas praças agora vazias, pregando para ouvidos surdos. Mas a verdade não importa. O que importa é a guerra silenciosa que começou no momento em que o primeiro homem viu o que não devia. Não é humano contra humano. É o real contra o irreal. É o homem contra o quase-homem. E você... você é um deles.</p>
+        <p>Você não pediu por isso. Ninguém pediria. Você é um Hospedeiro. Um receptáculo para uma entidade que se aninhou na sua alma, um parasita espiritual que usa seus olhos para ver este novo mundo que ele ajudou a criar. Você sente o poder dela correndo como veneno gelado em suas veias, uma força que distorce a física ao seu redor.</p>
+        <p>Mas esse poder não é uma dádiva. É uma sentença de morte. O governo não chama de possessão. Chama de "Contaminação Nível Ômega". As "Forças de Contenção" não "prendem". Elas "purificam" ou "erradicam". Seus vizinhos, seus antigos amigos, não olham mais para você com desconfiança; eles olham com um terror primal. Um telefonema anônimo é tudo o que basta para que os camburões negros parem na sua porta.</p>
+        <p>Existem focos de rebelião, sim. Os "Despertos", os "Ecos"... grupos clandestinos de desesperados que acreditam que podem lutar contra a nova ordem mundial. Mas eles são apenas ratos em um labirinto em chamas, tão caçados e perigosos quanto os próprios caçadores.</p>
+        <p>Portanto, caminhe pelas ruas familiares do seu bairro. Finja. Finja ser o que você era. Reze para que a coisa dentro de você não decida piscar com os seus olhos na hora errada, ou sorrir para o guarda errado. Porque este mundo não é mais seu. Você é um fantasma assombrando sua própria vida. E neste novo Brasil, quebrado e aterrorizado, não há mais lugar para monstros como você.</p>
+        
+    </main>
+
+</body>
+</html>

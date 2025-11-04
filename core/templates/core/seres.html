@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+{% load static %}  <html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seres Espirituais - The Torn Veil</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Merriweather', serif; margin: 0; padding: 0; background-color: #121212; color: #e0e0e0; line-height: 1.7; }
+        .header { font-family: 'Roboto', sans-serif; background-color: #1f1f1f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.2em; }
+        #menu-toggle { display: none; }
+        .menu-icon { cursor: pointer; font-size: 24px; user-select: none; }
+        .menu { font-family: 'Roboto', sans-serif; position: fixed; top: 0; left: 0; width: 250px; height: 100%; background-color: #1f1f1f; padding-top: 60px; transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 20; border-right: 1px solid #333; }
+        #menu-toggle:checked + .menu-icon + .menu { transform: translateX(0); }
+        .menu ul { list-style: none; padding: 0; margin: 0; }
+        .menu li a { display: block; padding: 15px 20px; color: #e0e0e0; text-decoration: none; border-bottom: 1px solid #333; }
+        .menu li a:hover { background-color: #333; }
+        .menu-icon-close { position: absolute; top: 15px; right: 15px; color: white; font-size: 24px; cursor: pointer; }
+        .content { max-width: 800px; margin: 40px auto; background-color: #1a1a1a; padding: 30px 40px; border-radius: 8px; border: 1px solid #333; }
+        .content h1, .content h2, .content h3, .content h4 { font-family: 'Roboto', sans-serif; color: #ffffff; border-bottom: 2px solid #555; padding-bottom: 10px; margin-top: 25px; }
+        .content h1 { font-size: 2.2em; margin-top: 0; }
+        .content h2 { font-size: 1.8em; }
+        .content h3 { font-size: 1.6em; border-bottom-width: 1px; border-bottom-style: dashed; }
+        .content h4 { font-size: 1.3em; border-bottom: none; margin-top: 30px; }
+        .deity-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #444;
+        }
+        .deity-section:last-of-type {
+            border-bottom: none;
+        }
+        .deity-section h3 {
+            font-size: 2em;
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        .deity-description {
+            font-style: italic; 
+            color: #aaa; 
+            background-color: #202020; 
+            padding: 15px; 
+            border-radius: 5px; 
+            border-left: 3px solid #9b59b6; 
+            margin-top: 15px; 
+            text-align: left;
+        }
+        .content ul { padding-left: 20px; list-style: disc; margin-bottom: 15px; text-align: left; }
+        .content li { margin-bottom: 10px; }
+        .deity-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; 
+            border: 2px solid #777;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        .mythology-index ul {
+            list-style: none;
+            padding: 0;
+            text-align: center;
+        }
+        .mythology-index li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        .mythology-index li a {
+            text-decoration: none;
+            color: #f1c40f;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+        .mythology-index li a:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon header">
+        <span>☰</span>
+        <h1>The Torn Veil</h1>
+    </label>
+    <nav class="menu">
+        <label for="menu-toggle" class="menu-icon-close">
+            <span>&times;</span>
+        </label>
+        <ul>
+            <li><a href="{% url 'home' %}">Página Inicial</a></li>
+            <li><a href="{% url 'seres' %}">Seres Espirituais</a></li> 
+            <li><a href="{% url 'sistema' %}">Sistema de Ranks</a></li>
+            <li><a href="{% url 'atributos' %}">Sistema de Atributos</a></li>
+            <li><a href="{% url 'xp' %}">Sistema de XP</a></li>
+            <br>
+            <li><a href="{% url 'logout' %}">Sair (Logout)</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+        <h1>Seres Espirituais</h1>
+        <p>O Outro Lado vazou, e com ele vieram... coisas. Esta secção detalha as entidades primordiais que agora caminham entre os homens.</p>
+        
+        <div class="mythology-index">
+        <h2>Índice de Mitologias</h2>
+        <ul>
+            <li><a href="#mitologia-grega">Mitologia Grega</a></li>
+            <li><a href="#mitologia-egipcia">Mitologia Egípcia</a></li>
+            <li><a href="#mitologia-nordica">Mitologia Nórdica</a></li>
+            </ul>
+        <hr>
+    </div>
+        
+        <h2 id="mitologia-grega">Mitologia Grega</h2>
+
+        <h3>Deuses Gregos</h3>
+        
+<div class="deity-section">
+            <img src="{% static 'images/dionisio.png' %}" alt="Ícone de Dionísio" class="deity-icon">
+            <h3>🍇 Dionísio</h3>
+            <p class="deity-description">
+                <i>O Deus do Vinho, do Êxtase e da Loucura Ritualística. Dionísio é o caos alegre, a liberdade perigosa que se esconde numa festa. Seu Hospedeiro é um epicentro de emoções intensas, capaz de mascarar intenções sombrias com um sorriso contagiante ou de levar exércitos à anarquia com um simples aroma.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Máscara Festiva</strong><br>
+                    O Hospedeiro de Dionísio exala um espírito festivo e alegre. Suas verdadeiras intenções são indecifráveis para a maioria, escondidas sob uma máscara de alegria. Apenas habilidades que "penetram almas" (como a Visão Onisciente de Hórus) podem ver através da farsa.
+                </li>
+                <li>
+                    <strong>Passiva: Coragem Líquida</strong><br>
+                    Enquanto estiver a beber (vinho, álcool), o Hospedeiro torna-se eufórico e imprevisível, ganhando +1 em Resistência.
+                </li>
+                 <li>
+                    <strong>Passiva: Espírito Indomável</strong><br>
+                    O Hospedeiro de Dionísio é imune a habilidades que provocam medo, pânico ou tensão.
+                </li>
+                <li>
+                    <strong>Habilidade: Aura de Embriaguez</strong><br>
+                    Enquanto está bebendo ativamente, o Hospedeiro pode exalar um forte aroma de vinho numa aura ao seu redor (ex: 10m). Inimigos dentro da aura são afetados:
+                    <ul>
+                        <li><strong>Rank Inferior:</strong> Recebem -2 em todos os atributos (Força, Velocidade, Resistência).</li>
+                        <li><strong>Rank Igual:</strong> Recebem -1 em todos os atributos.</li>
+                        <li><strong>Rank Superior:</strong> Imunes.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Habilidade: Toque da Loucura</strong><br>
+                    O Hospedeiro pode focar sua energia caótica num alvo. Se a Energia Espiritual (ES) do Hospedeiro for <strong>MAIOR</strong> que a do alvo, o oponente perde o senso de combate, rende-se à loucura, abandona ações hostis e pode até começar a festejar ou agir erraticamente.<br>
+                    <strong>Custo:</strong> Varia com o Rank do alvo (Ex: 100 ES para Rank D, 200 ES para Rank C, etc.).
+                </li>
+            </ul>
+        </div>
+
+        <div class="deity-section">
+            <img src="{% static 'images/hades.png' %}" alt="Ícone de Hades" class="deity-icon">
+            <h3>💀 Hades</h3>
+            <p class="deity-description">
+                <i>O Rei Inevitável, o Governante Silencioso. Hades não é o mal, ele é a ordem final, o soberano do Submundo e o guardião de todas as almas que já cruzaram o véu. Seu poder não é sobre a morte em si, mas sobre o que vem *depois*, a eterna custódia das essências daqueles que partiram.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Bênção do Submundo</strong><br>
+                    O Hospedeiro de Hades possui naturalmente uma reserva de poder maior. Você ganha permanentemente +100 de Energia Espiritual (ES) em sua base.
+                </li>
+                <li>
+                    <strong>Controle do Submundo</strong><br>
+                    Hades tem domínio absoluto sobre os mortos e suas almas. Todos que morrerem pelo poder direto de Hades, ou sob contato direto de sua energia no momento da morte, têm suas almas confiscadas e atreladas à sua vontade.
+                </li>
+                <li>
+                    <strong>Mecânica de Controle de Almas</strong><br>
+                    Almas confiscadas podem ser controladas indefinidamente, mas cada alma ativa consome Energia Espiritual (ES) por turno para ser mantida sob seu jugo.
+                    <ul>
+                        <li><strong>Custo por turno por alma:</strong> 50% da ES base da alma.</li>
+                        <li><strong>Exemplo:</strong> Manter uma alma com 100 ES custa 50 ES por turno.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Reviver Mortos</strong><br>
+                    Hades pode reerguer almas confiscadas como espectros incorpóreos, mas também manifestá-las fisicamente em seus corpos originais (se intactos) ou outros. Este processo de ressureição tem um custo inicial elevado de Energia Espiritual.
+                    <ul>
+                        <li><strong>Custo de Reviver (pagamento único):</strong> 200% da ES base da alma.</li>
+                        <li><strong>Exemplo:</strong> Reviver uma alma com 100 ES custa 200 ES.</li>
+                        <li>Almas revividas não precisam ser mantidas, são separadas do controle do usuário assim que possuem um corpo.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Passiva: Refúgio Inevitável (O Retorno)</strong><br>
+                    Enquanto o Hospedeiro possuir um corpo físico, sua alma está permanentemente ancorada ao Submundo.
+                    <ul>
+                    <li><strong>No Momento da Morte (em corpo):</strong> Se o Hospedeiro for morto, sua alma é instantaneamente puxada para a segurança do Submundo. Esta habilidade anula qualquer outra que tente capturar ou desviar a alma no momento da morte (como os portões de Valhalla de Odin).</li>
+                    <li><strong>O Retorno:</strong> Do Submundo, o Hospedeiro pode retornar ao mundo dos vivos, mas para isso deve encontrar um novo corpo (um receptáculo) capaz de suportar o seu Nível de Energia Espiritual (ES).</li>
+                    <li><strong>A Fraqueza (Forma de Espectro):</strong> Esta passiva SÓ funciona se o Hospedeiro possuir um corpo. Se o Hospedeiro retornar como um Espectro (sem corpo) e for "morto" (ex: exorcizado), sua alma é destruída ou perdida. A âncora só protege a carne.</li>
+                </ul>
+            </li>
+            </ul>
+        </div>
+
+        <div class="deity-section">
+            <img src="{% static 'images/nyx.png' %}" alt="Ícone de Nyx" class="deity-icon">
+            <h3>🌙 Nyx</h3>
+            <p class="deity-description">
+                <i>A Mãe Noite, a Personificação do Vácuo e do Abismo Primordial. Nyx é a sombra primordial da qual tudo nasceu e para a qual tudo retornará. Onde ela caminha, a própria luz hesita e se retrai. Ela não comanda as sombras; ela *é* as sombras, uma entidade de escuridão palpável e ancestral.</i>
+            </p>
+
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Controle da Noite</strong><br>
+                    Nyx controla a escuridão absoluta, podendo dissipar fontes de luz mundanas (elétricas, chamas menores) e estender sombras densas num raio proporcional à sua energia espiritual. A luz divina ou de outras entidades poderosas pode resistir a este efeito.
+                    <ul>
+                        <li><strong>Custo:</strong> 100 ES para cada 5 metros de raio de escuridão total.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Passiva: Manto da Escuridão</strong><br>
+                    Enquanto estiver imersa em escuridão total (seja natural, como uma noite sem lua, ou criada por si), Nyx ganha +1 em todos os seus atributos (Força, Velocidade, Resistência). Inimigos presos na escuridão de Nyx (sem uma fonte de luz própria ou visão noturna) recebem -1 em todos os seus atributos.
+                </li>
+                <li>
+                    <strong>Furtividade Primordial</strong><br>
+                    Nyx pode fundir-se às sombras, tornando-se uma com elas. Em escuridão total, ela é praticamente indetectável e intangível. Em áreas de sombras parciais, sua velocidade de movimentação furtiva é dobrada, permitindo movimentos silenciosos e rápidos.
+                    <ul>
+                        <li><strong>Fraqueza:</strong> Qualquer feixe de luz forte (como uma lanterna de alta potência, uma labareda intensa ou um poder luminoso) que a atinja diretamente revela instantaneamente as partes do corpo de Nyx que estavam fundidas, expondo-a.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Ataque com Sombras</strong><br>
+                    As sombras controladas por Nyx podem se solidificar e moldadas em formas físicas, como braços, tentáculos ou lâminas afiadas. Estas manifestações umbrídeas causam dano proporcional à **Força** de Nyx e atacam usando a **Velocidade** dela.
+                </li>
+            </ul>
+        </div>
+
+        <div class="deity-section">
+            <img src="{% static 'images/selene.png' %}" alt="Ícone de Selene" class="deity-icon">
+            <h3>🌙 Selene</h3>
+            <p class="deity-description">
+                <i>A Titã da Lua, a Caçadora Silenciosa, a Luz na Escuridão. Selene não é apenas a guardiã da lua; ela *é* a própria lua. Sua essência está ligada ao ciclo da noite, à gravidade oculta que move as marés e ao brilho prateado que inspira tanto a sanidade quanto a loucura.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Vínculo Lunar</strong><br>
+                    A conexão de Selene com a lua é absoluta.
+                    <ul>
+                        <li><strong>Sob a Luz da Lua:</strong> +1 em todos os atributos (Força, Velocidade, Resistência).</li>
+                        <li><strong>Sob o Sol ou Escuridão Total:</strong> -1 em todos os atributos.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Passiva: Luz Purificadora</strong><br>
+                    A luz de Selene é a antítese da escuridão. Em uma disputa de ES contra uma habilidade de "Escuridão" (como a de Nyx), a ES de Selene é considerada superior (ela vence a disputa).
+                </li>
+                 <li>
+                    <strong>Passiva: Imortalidade Cíclica</strong><br>
+                    O Hospedeiro não envelhece como os mortais e não pode morrer de velhice. Ele pode ativamente mudar sua forma física para qualquer fase da vida (criança, adulto, idoso) à vontade.
+                </li>
+                <li>
+                    <strong>Habilidade: Trazer a Noite (Eclipse)</strong><br>
+                    Uma vez por dia, o Hospedeiro pode gastar ES para invocar a lua, ofuscando o sol e mergulhando o mundo em uma noite artificial (ativando sua passiva).<br>
+                    <strong>Custo Fixo:</strong> 1.000 ES.
+                </li>
+                <li>
+                    <strong>Habilidade: Controle das Marés</strong><br>
+                    Próximo a grandes corpos de água (oceanos, lagos), o Hospedeiro pode controlar as marés, agitando ou acalmando as ondas para criar tsunamis localizados ou águas calmas. (O custo de ES é de 100 por metro de altura de onda).
+                </li>
+                <li>
+                    <strong>Habilidade: Aura de Sono (Canção de Ninar)</strong><br>
+                    Selene projeta uma aura de sono num raio base de 1km. Todos dentro da área sentem letargia, recebendo -1 em Velocidade.
+                    <ul>
+                        <li><strong>Expansão:</strong> Custa 50 ES/turno para cada +1km adicional de raio.</li>
+                        <li><strong>Sono Profundo:</strong> Se a ES do alvo for <strong>menor</strong> que a do Hospedeiro, o alvo adormece profundamente após 3 turnos (cenas) na aura.</li>
+                    </ul>
+                </li>
+                 <li>
+    <strong>Habilidade: Aura Cíclica (Decadência)</strong><br>
+    Selene projeta uma aura (ex: 20m) que acelera o ciclo de vida, forçando a decadência. Na sua presença, plantas murcham, madeira apodrece e metais enferrujam mais rápido.
+    <ul>
+        <li><strong>Efeito em Alvos:</strong> Seres vivos dentro da aura sentem seus corpos envelhecerem prematuramente, com músculos atrofiando e ossos tornando-se frágeis.</li>
+        <li><strong>Mecânica:</strong> Alvos inimigos dentro da aura (que não sejam imortais) e tenham uma energia espiritual menor têm sua **Força** e **Resistência** reduzidas em **-1 Nível**.</li>
+    </ul>
+        </li>
+            </ul>
+        </div>
+        
+        <h3>Primordiais Gregos</h3>
+        
+        <div class="deity-section">
+            <img src="{% static 'images/chaos.png' %}" alt="Ícone do Caos" class="deity-icon">
+            <h3>🌌 Caos (Khaos)</h3>
+            <p class="deity-description">
+                <i>O Primeiro, a Fenda Original, o Vácuo que Antecede a Criação. Caos não é uma entidade, é o estado bruto e disforme da própria existência antes que as regras fossem escritas. O seu Hospedeiro não comanda poder; ele comanda a *anti-matéria* do poder, a imprevisibilidade pura que pode desfazer a própria lógica.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Vínculo do Vazio</strong><br>
+                    A sua alma ressoa com a energia infinita do nada. Você ganha permanentemente +100 de Energia Espiritual (ES) em sua base.
+                </li>
+                <li>
+                    <strong>Passiva: Natureza Imprevisível (Caos)</strong><br>
+                    A sua natureza é caótica e indedutível. Habilidades de premonição, leitura de mente ou de destino (como o Olho de Hórus ou a Visão de Odin) falham contra você. Suas ações não podem ser previstas.
+                </li>
+                <li>
+                    <strong>Passiva: Essência Incontrolável</strong><br>
+                    O Caos não pode ser controlado ou subjugado. Você é imune a habilidades que tentam controlar sua mente, alma, ou ditar seu destino.
+                </li>
+                <li>
+                    <strong>Habilidade Base: Criação do Vazio</strong><br>
+                    Como o Caos é capaz de criar a partir do nada, o Hospedeiro pode usar sua Energia Espiritual para moldar e criar estruturas, objetos ou seres.
+                    <ul>
+                        <li><strong>Custo (Estruturas):</strong> 1 ES para cada 1 metro de raio da criação.</li>
+                        <li><strong>Atributos da Criação:</strong> A criação tem os mesmos atributos (Força, Velocidade, Resistência) do seu Rank.</li>
+                        <li><strong>Melhoria (Buff):</strong> Você pode gastar 500 ES para dar +1 Nível de atributo a uma criação (ex: Nível 4 -> Nível 5).</li>
+                        <li><strong>Custo (Seres Animados):</strong> Criar um ser animado (um golem de caos, etc.) tem um custo de manutenção de +100 ES por turno.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Habilidade Base: Vazio (Negação)</strong><br>
+                    O poder do vazio permite ao Hospedeiro influenciar a ordem natural, "apagando" habilidades ativas.
+                    <ul>
+                        <li><strong>Mecânica:</strong> Você pode anular uma habilidade inimiga (uma barreira, uma invocação, uma aura) no momento em que ela é usada ou enquanto está ativa.</li>
+                        <li><strong>Custo:</strong> Custa exatamente a mesma quantidade de ES que o oponente gastou para criar ou ativar a habilidade.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="deity-section">
+            <img src="{% static 'images/tartaro.png' %}" alt="Ícone do Tártaro" class="deity-icon">
+            <h3>🌀 Tártaro</h3>
+            <p class="deity-description">
+                <i>Mais antigo que os deuses, o Tártaro não é um ser, é um *lugar* que ganhou consciência. É a prisão primordial, o abismo sem fundo para onde até os titãs foram enviados. Ele não odeia, não sente; ele apenas... consome. O seu Hospedeiro não comanda uma entidade, mas sim os portões da própria geografia do esquecimento.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Toque do Abismo</strong><br>
+                    A sua conexão com o vácuo primordial fortalece a sua reserva de poder. Você ganha permanentemente +100 de Energia Espiritual (ES) em sua base.
+                </li>
+                <li>
+                    <strong>Abismo Profundo (Habilidade Principal)</strong><br>
+                    O Hospedeiro pode abrir fendas dimensionais no espaço que levam diretamente ao Tártaro, selando alvos ou objetos dentro da prisão absoluta.
+                </li>
+                <li>
+                    <strong>Regras de Captura (Alvos Vivos)</strong><br>
+                    A captura de um ser consciente depende de uma disputa de poder:
+                    <ul>
+                        <li><strong>Disputa de ES:</strong> Se a Energia Espiritual (ES) do usuário for <strong>MAIOR</strong> que a do alvo, a captura é garantida.</li>
+                        <li><strong>Alvos Indefesos:</strong> Alvos rendidos, imobilizados ou com ES 0 são capturados automaticamente, independente da ES do usuário.</li>
+                        <li><strong>Defesa do Alvo:</strong> Se a ES do alvo for <strong>MAIOR</strong> que a do usuário, o alvo pode tentar resistir ou romper a fenda (exige um teste de poder).</li>
+                        <li><strong>Custo de Selar (Alvos Vivos):</strong> Custa 1 ES do usuário para cada 1 ES que o alvo possui no momento da captura. (Ex: Selar um alvo com 400 ES custa 400 ES ao usuário).</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Regras de Captura (Objetos e Estruturas)</strong>
+                    <ul>
+                        <li><strong>Custo de Selar (Massa):</strong> 100 ES para cada 500 kg de massa inanimada.</li>
+                        <li><strong>Tamanho da Fenda:</strong> O tamanho é proporcional ao custo. (Ex: Uma fenda de 100 ES tem 5m de raio, uma de 200 ES tem 10m, etc.).</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Controle do Abismo (Teleporte)</strong>
+                    <ul>
+                        <li>O usuário pode liberar qualquer coisa selada no Tártaro a qualquer momento, em qualquer lugar que ele conheça.</li>
+                        <li>Isto permite um **teleporte** perfeito: o usuário abre uma fenda em A (para selar) e abre outra fenda em B (para liberar). O custo é pago apenas uma vez (para selar), a distância do teleporte é irrelevante.</li>
+                        <li>O usuário pode criar múltiplas fendas, limitado apenas pela sua ES total.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h2 id="mitologia-egipcia">Mitologia Egípcia</h2>
+        
+        <h3>Deuses Egípcios</h3>
+
+        <div class="deity-section">
+            <img src="{% static 'images/horus.png' %}" alt="Ícone de Hórus" class="deity-icon">
+            <h3>☀️ Hórus</h3>
+            <p class="deity-description">
+                <i>O Deus Falcão, o Vingador Dourado, o Senhor dos Céus. Hórus é o filho de Osíris, o herdeiro legítimo do trono. Ele é a encarnação da realeza, da ordem e da luz solar que bane o caos. Seu poder é o do sol implacável, que a tudo vê e a tudo julga.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Passiva: Bênção Solar / Maldição do Crepúsculo</strong><br>
+                    Na luz direta do sol, o Hospedeiro ganha +1 em todos os atributos (Força, Velocidade, Resistência). Na escuridão total (a menos que ele use sua própria luz para a dissipar), ele recebe -1 em todos os atributos.
+                </li>
+                <li>
+                    <strong>Habilidade: Conjurar Calor Solar</strong><br>
+                    Hórus pode conjurar o calor e a luz do sol, criando uma zona efervescente que combate diretamente a escuridão (neutralizando poderes como o de Nyx, se a sua ES for superior) e tornando a área inabitável para mortais e seres das sombras.
+                </li>
+                <li>
+                    <strong>Habilidade: O Olho de Hórus (Udjat)</strong><br>
+                    Ao sacrificar um dos seus olhos físicos, o usuário desperta o Udjat, um novo olho espiritual que é visivelmente diferente (ex: dourado, como o de um falcão).
+                </li>
+                 <li>
+                    <strong>Passiva (Udjat): Visão Onisciente</strong><br>
+                    O Olho de Hórus vê a verdade. O usuário pode ver a longas distâncias (nível binóculo), enxergar perfeitamente na escuridão (Visão Noturna) e detectar mentiras ou ilusões espirituais (Visão da Verdade).
+                </li>
+                <li>
+                    <strong>Habilidade: Visão Velada (Olho Coberto)</strong><br>
+                    Se o usuário mantiver o Udjat coberto (com um tapa-olho, faixa, etc.), ele é inundado por vislumbres do futuro imediato. O Hospedeiro ganha +1 em Velocidade (devido à premonição).
+                </li>
+                <li>
+                    <strong>Habilidade: Visão Revelada (Olho Descoberto)</strong><br>
+                    Ao revelar o Udjat, o Hospedeiro projeta sua autoridade divina. Todos os oponentes que estiverem na sua linha de visão direta sentem o peso do seu julgamento e recebem -1 em Velocidade.<br>
+                    <strong>Custo:</strong> 20 ES por turno para manter a Visão Revelada ativa.
+                </li>
+                 <li>
+                    <strong>Habilidade: Asas do Falcão</strong><br>
+                    O Hospedeiro pode manifestar asas de energia ou penas (à escolha) e voar livremente, como um falcão.
+                </li>
+            </ul>
+        </div>
+
+<h2 id="mitologia-nordica">Mitologia Nórdica</h2>
+        
+        <h3>Deuses Nórdicos</h3>
+
+        <div class="deity-section">
+            <img src="{% static 'images/odin.png' %}" alt="Ícone de Odin" class="deity-icon">
+            <h3>⚡ Odin</h3>
+            <p class="deity-description">
+                <i>O Pai-de-Todos, o Deus Caolho da Guerra, Poesia e Magia. Odin não é um rei que se senta num trono; ele é um andarilho eterno, faminto por conhecimento e poder, disposto a sacrificar qualquer coisa — até a si mesmo — pela sabedoria que controla os Nove Mundos.</i>
+            </p>
+            
+            <h4>Habilidades</h4>
+            <ul>
+                <li>
+                    <strong>Habilidade: Sacrifício da Visão</strong><br>
+                    Ao sacrificar ritualisticamente um dos seus olhos, o Hospedeiro desperta a "Visão de Mimir". Este olho percebe o mundo em termos de energia, intenção e destino.
+                </li>
+                <li>
+                    <strong>Passiva (Visão de Mimir):</strong><br>
+                    A Visão de Mimir permite ao usuário discernir instantaneamente as habilidades, pontos fortes e pontos fracos de qualquer ser (jogador ou NPC). Nada é imprevisível; você ganha uma vantagem de reação (+1 na Velocidade) contra qualquer oponente que já tenha "lido".
+                </li>
+                <li>
+                    <strong>Passiva: Mestre das Runas</strong><br>
+                    O Hospedeiro pode usar +1 Runa por Rank e nunca sofre o efeito de "sobrecarga" por usar magia rúnica.
+                </li>
+                <li>
+                    <strong>Habilidade: Portões de Valhalla</strong><br>
+                    Com sua conexão ao salão sagrado, o Hospedeiro pode reivindicar as almas de alvos mortos em batalha (aliados ou inimigos) para serem levados a Valhalla.
+                    <ul>
+                        <li><strong>Disputa de Alma:</strong> Se houver outra influência sob a alma (como Hades), haverá uma disputa de Energia Espiritual (ES) pura para ver quem a reivindica.</li>
+                    </ul>
+                </li>
+                 <li>
+                    <strong>Habilidade: Metamorfose (Mestre das Formas)</strong><br>
+                    O Hospedeiro pode mudar sua forma ativamente para a de outros seres (animais ou humanoides), ganhando suas aptidões físicas (garras, asas, etc.).<br>
+                    <strong>Custo:</strong> 1 ES para cada 1 kg do ser no qual quer se transformar (custo pago apenas no momento da transformação).
+                </li>
+                 <li>
+                    <strong>Habilidade: Viagem Yggdrasil (Teleporte)</strong><br>
+                    O Hospedeiro pode se teleportar através das raízes dos mundos.
+                    <ul>
+                        <li><strong>Custo (Mesma Dimensão):</strong> 1 ES a cada 10 km de distância.</li>
+                        <li><strong>Custo (Outra Dimensão):</strong> Custo fixo de 1.000 ES.</li>
+                    </ul>
+                </li>
+                 <li>
+                    <strong>Habilidade: Olhos de Hugin e Munin</strong><br>
+                    O Hospedeiro pode enviar sua consciência para os ventos ou para corvos, permitindo-lhe espionar locais distantes (mesmo sem contato visual direto) e se comunicar telepaticamente com outros através deles.
+                </li>
+            </ul>
+        </div>
+    </main>
+
+</body>
+</html>

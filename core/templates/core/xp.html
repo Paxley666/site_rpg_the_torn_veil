@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de XP - The Torn Veil</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body { font-family: 'Merriweather', serif; margin: 0; padding: 0; background-color: #121212; color: #e0e0e0; line-height: 1.7; }
+        .header { font-family: 'Roboto', sans-serif; background-color: #1f1f1f; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 10; }
+        .header h1 { margin: 0; font-size: 1.2em; }
+        #menu-toggle { display: none; }
+        .menu-icon { cursor: pointer; font-size: 24px; user-select: none; }
+        .menu { font-family: 'Roboto', sans-serif; position: fixed; top: 0; left: 0; width: 250px; height: 100%; background-color: #1f1f1f; padding-top: 60px; transform: translateX(-100%); transition: transform 0.3s ease-in-out; z-index: 20; border-right: 1px solid #333; }
+        #menu-toggle:checked + .menu-icon + .menu { transform: translateX(0); }
+        .menu ul { list-style: none; padding: 0; margin: 0; }
+        .menu li a { display: block; padding: 15px 20px; color: #e0e0e0; text-decoration: none; border-bottom: 1px solid #333; }
+        .menu li a:hover { background-color: #333; }
+        .menu-icon-close { position: absolute; top: 15px; right: 15px; color: white; font-size: 24px; cursor: pointer; }
+        .content { max-width: 800px; margin: 40px auto; background-color: #1a1a1a; padding: 30px 40px; border-radius: 8px; border: 1px solid #333; }
+        .content h1, .content h2 { font-family: 'Roboto', sans-serif; color: #ffffff; border-bottom: 2px solid #555; padding-bottom: 10px; margin-top: 25px; }
+        .content h1 { font-size: 2.2em; margin-top: 0; }
+        .content h2 { font-size: 1.8em; }
+        .content ul { padding-left: 20px; list-style: disc; margin-bottom: 15px; }
+        .content li { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; margin-bottom: 30px; }
+        th, td { border: 1px solid #444; padding: 10px 12px; text-align: left; }
+        th { background-color: #2c3e50; font-family: 'Roboto', sans-serif; color: #fff; }
+        td { background-color: #222; }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="menu-toggle" />
+    <label for="menu-toggle" class="menu-icon header">
+        <span>☰</span>
+        <h1>The Torn Veil</h1>
+    </label>
+    <nav class="menu">
+        <label for="menu-toggle" class="menu-icon-close">
+            <span>&times;</span>
+        </label>
+        <ul>
+            <li><a href="{% url 'home' %}">Página Inicial</a></li>
+            <li><a href="{% url 'seres' %}">Seres Espirituais</a></li> 
+            <li><a href="{% url 'sistema' %}">Sistema de Ranks</a></li>
+            <li><a href="{% url 'atributos' %}">Sistema de Atributos</a></li>
+            <li><a href="{% url 'xp' %}">Sistema de XP</a></li> <br>
+            <li><a href="{% url 'logout' %}">Sair (Logout)</a></li>
+        </ul>
+    </nav>
+    
+    <main class="content">
+        <h1>📈 Sistema de Progressão (XP)</h1>
+        <p>A progressão é ganha através de sobrevivência, exploração e combate. O critério para subir de Rank é acumular XP e sobreviver para usá-lo.</p>
+
+        <h2>Fontes de XP</h2>
+        <ul>
+            <li><strong>Cena Diária:</strong> 10 XP (Interpretação, treino, investigação)</li>
+            <li><strong>Combate:</strong> 50 XP (Participar de um combate significativo)</li>
+            <li><strong>Narrar (Mestre):</strong> 50 XP por jogador na cena de combate</li>
+            <li><strong>Eventos:</strong> XP variável (Definido pelo mestre com base no nível do evento)</li>
+            <li><strong>Ajudar em Eventos:</strong> XP variável (Definido pelo mestre)</li>
+        </ul>
+        
+        <h2>Missões (XP por Rank)</h2>
+        <p>Completar missões dá uma grande quantidade de XP, com base no seu nível de ameaça.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank da Missão</th>
+                    <th>XP Recebido</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>F</td>
+                    <td>100 XP</td>
+                </tr>
+                <tr>
+                    <td>E</td>
+                    <td>200 XP</td>
+                </tr>
+                <tr>
+                    <td>D</td>
+                    <td>400 XP</td>
+                </tr>
+                <tr>
+                    <td>C</td>
+                    <td>800 XP</td>
+                </tr>
+                <tr>
+                    <td>B</td>
+                    <td>1.600 XP</td>
+                </tr>
+                <tr>
+                    <td>A</td>
+                    <td>3.200 XP</td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>6.400 XP</td>
+                </tr>
+                 <tr>
+                    <td>SS</td>
+                    <td>12.800 XP (ou mais)</td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Meu RPG</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;700&display=swap');
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: #1a1a1a;
+            padding: 30px 40px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+        .login-container h1 {
+            font-family: 'Merriweather', serif;
+            color: #ffffff;
+            text-align: center;
+            margin-top: 0;
+            border-bottom: 2px solid #555;
+            padding-bottom: 15px;
+        }
+        
+        /* Estilo para os campos do formulário */
+        form p {
+            margin-bottom: 15px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 5px;
+            color: #aaa;
+            font-size: 0.9em;
+        }
+        form input[type="text"],
+        form input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            border: 1px solid #555;
+            color: #fff;
+            border-radius: 4px;
+            box-sizing: border-box; /* Importante para o padding não quebrar a largura */
+        }
+
+        /* Estilo para o botão */
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2c3e50;
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #3b536a;
+        }
+
+        /* Mensagens de Erro */
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 15px;
+            color: #d9534f; /* Vermelho */
+            background-color: rgba(217, 83, 79, 0.1);
+            border: 1px solid #d9534f;
+            border-radius: 4px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h1>Login</h1>
+        
+        {% if form.errors %}
+            <div class="errorlist">
+                Por favor, corrija os erros abaixo.<br>
+                (Usuário ou senha inválidos)
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ form.as_p }}
+            
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+</body>
+</html>
